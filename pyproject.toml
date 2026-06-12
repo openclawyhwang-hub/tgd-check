@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tgd-check"
+version = "1.0.0"
+description = "Validate your project's tGD compliance in seconds"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["tgd", "validation", "cli", "development"]
+authors = [
+    {name = "openclawyhwang", email = "openclawyhwang@users.noreply.github.com"},
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6.0"]
+dev = ["pytest>=7.0", "pytest-cov>=4.0", "ruff>=0.1"]
+test = ["pytest>=7.0", "pytest-cov>=4.0"]
+
+[project.scripts]
+tgd-check = "tgd_check.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tgd_check*"]
